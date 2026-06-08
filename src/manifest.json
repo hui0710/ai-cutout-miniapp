@@ -1,0 +1,34 @@
+{
+  "name": "AI智能抠图",
+  "appid": "",
+  "description": "AI智能抠图小程序，一键去除照片背景",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "permission": {
+      "scope.writePhotosAlbum": {
+        "desc": "保存图片到您的相册"
+      }
+    },
+    "requiredPrivateInfos": ["chooseImage", "saveImageToPhotosAlbum"]
+  },
+  "vueVersion": "3"
+}
