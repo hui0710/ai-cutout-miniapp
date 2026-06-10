@@ -28,11 +28,17 @@ export function useCutout() {
       if (!appStore.hasQuota) {
         error.value = '今日免费次数已用完'
         uni.showModal({
-          title: '次数不足',
-          content: '今日免费次数已用完，观看广告或分享好友可获得更多次数',
+          title: '今日次数已用完',
+          content: '明天再来吧~ 也可以看广告获得额外次数哦',
           showCancel: true,
-          cancelText: '取消',
-          confirmText: '我知道了'
+          cancelText: '明天再来',
+          confirmText: '看广告+1次',
+          success: (res) => {
+            if (res.confirm) {
+              // 用户主动点击看广告，跳转到我的页面看广告
+              uni.switchTab({ url: '/pages/mine/mine' })
+            }
+          }
         })
         return false
       }

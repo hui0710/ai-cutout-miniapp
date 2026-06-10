@@ -27,8 +27,7 @@
       "scope.writePhotosAlbum": {
         "desc": "保存图片到您的相册"
       }
-    },
-    "requiredPrivateInfos": ["chooseImage", "saveImageToPhotosAlbum"]
+    }
   },
   "vueVersion": "3"
 }

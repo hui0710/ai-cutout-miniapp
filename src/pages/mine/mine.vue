@@ -52,11 +52,11 @@
         <text class="menu-name">历史记录</text>
         <text class="menu-arrow">›</text>
       </view>
-      <view class="menu-item" @click="handleFeedback">
+      <button class="menu-item feedback-btn" open-type="feedback">
         <text class="menu-icon">💬</text>
         <text class="menu-name">意见反馈</text>
         <text class="menu-arrow">›</text>
-      </view>
+      </button>
       <view class="menu-item" @click="handleAbout">
         <text class="menu-icon">ℹ️</text>
         <text class="menu-name">关于我们</text>
@@ -64,10 +64,23 @@
       </view>
     </view>
 
+    <!-- 更多好玩工具 -->
+    <view class="recommend-section">
+      <text class="section-title">更多好玩工具</text>
+      <scroll-view scroll-x class="recommend-list">
+        <view class="recommend-card" v-for="item in recommendApps" :key="item.appId" @click="navigateToApp(item)">
+          <text class="app-icon">{{ item.icon }}</text>
+          <text class="app-name">{{ item.name }}</text>
+          <text class="app-desc">{{ item.desc }}</text>
+        </view>
+      </scroll-view>
+    </view>
+
     <!-- 版本信息 -->
     <view class="version-info">
       <text class="version-text">AI智能抠图 v1.0.0</text>
       <text class="copyright-text">基于百度AI人像分割技术</text>
+      <text class="disclaimer-text">本工具仅供个人学习使用，请勿用于非法用途。图片处理均在本地完成，不上传服务器。</text>
     </view>
   </view>
 </template>
@@ -99,14 +112,38 @@ function goHistory() {
   uni.switchTab({ url: '/pages/history/history' })
 }
 
-/** 反馈 */
-function handleFeedback() {
+
+/** 互推推荐数据 */
+const recommendApps = [
+  {
+    appId: 'wx_placeholder_idiom',
+    name: '成语答题',
+    desc: '每天学成语，涨知识',
+    icon: '📖',
+    path: 'pages/index/index'
+  },
+  {
+    appId: 'wx_placeholder_copywriting',
+    name: '文案助手',
+    desc: 'AI一键生成文案',
+    icon: '✍️',
+    path: 'pages/index/index'
+  }
+]
+
+/** 跳转其他小程序 */
+function navigateToApp(item: typeof recommendApps[0]) {
   // #ifdef MP-WEIXIN
-  // 微信小程序使用 <button open-type="feedback"> 或跳转客服
-  uni.showToast({ title: '请通过客服反馈', icon: 'none' })
+  uni.navigateToMiniProgram({
+    appId: item.appId,
+    path: item.path,
+    fail: () => {
+      uni.showToast({ title: '暂未上线，敬请期待', icon: 'none' })
+    }
+  })
   // #endif
   // #ifndef MP-WEIXIN
-  uni.showToast({ title: '请通过客服反馈', icon: 'none' })
+  uni.showToast({ title: '仅支持微信小程序', icon: 'none' })
   // #endif
 }
 
@@ -315,6 +352,28 @@ onShareAppMessage(() => {
   }
 }
 
+.feedback-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  border-bottom: 2rpx solid $border-light;
+  width: 100%;
+  line-height: normal;
+  margin: 0;
+  font-size: inherit;
+  text-align: left;
+  background: transparent;
+
+  &::after {
+    display: none;
+  }
+
+  &:active {
+    background: $bg-gray;
+  }
+}
+
 .menu-icon {
   font-size: 40rpx;
   margin-right: $spacing-lg;
@@ -329,6 +388,61 @@ onShareAppMessage(() => {
 .menu-arrow {
   font-size: $font-xl;
   color: $text-disabled;
+}
+
+/* 推荐区域 */
+.recommend-section {
+  background: $bg-white;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.section-title {
+  font-size: $font-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.recommend-list {
+  white-space: nowrap;
+}
+
+.recommend-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200rpx;
+  padding: $spacing-md;
+  margin-right: $spacing-md;
+  background: $bg-gray;
+  border-radius: $radius-md;
+  transition: all 0.2s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.app-icon {
+  font-size: 56rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.app-name {
+  font-size: $font-md;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.app-desc {
+  font-size: $font-xs;
+  color: $text-secondary;
+  white-space: normal;
+  text-align: center;
 }
 
 /* 版本信息 */
@@ -348,5 +462,14 @@ onShareAppMessage(() => {
 .copyright-text {
   font-size: $font-xs;
   color: $text-disabled;
+}
+
+.disclaimer-text {
+  font-size: $font-xs;
+  color: $text-disabled;
+  margin-top: $spacing-sm;
+  line-height: 1.6;
+  text-align: center;
+  padding: 0 $spacing-md;
 }
 </style>

@@ -12,7 +12,7 @@ const STORAGE_KEYS = {
 } as const
 
 /** 每日免费次数 */
-export const DAILY_FREE_LIMIT = 3
+export const DAILY_FREE_LIMIT = 10
 /** 最大历史记录数 */
 export const MAX_HISTORY = 20
 
